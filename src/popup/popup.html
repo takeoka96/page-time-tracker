@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page Time Tracker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <p class="eyebrow">PAGE TIME TRACKER</p>
+          <h1>閲覧時間</h1>
+        </div>
+        <button id="export-button" class="icon-button" type="button" title="CSVをエクスポート">
+          ↓
+        </button>
+      </header>
+
+      <div class="range-tabs" role="tablist" aria-label="集計期間">
+        <button type="button" data-range="today" class="active">今日</button>
+        <button type="button" data-range="week">今週</button>
+        <button type="button" data-range="all">全期間</button>
+      </div>
+
+      <section class="summary" aria-live="polite">
+        <p>合計閲覧時間</p>
+        <strong id="total-time">0s</strong>
+      </section>
+
+      <section>
+        <div class="section-heading">
+          <h2>ページ別</h2>
+          <span id="page-count">0ページ</span>
+        </div>
+        <div id="page-list" class="page-list"></div>
+        <p id="empty-state" class="empty-state">閲覧記録がありません</p>
+      </section>
+
+      <footer>
+        <button id="reset-button" class="text-button" type="button">記録をリセット</button>
+      </footer>
+    </main>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
